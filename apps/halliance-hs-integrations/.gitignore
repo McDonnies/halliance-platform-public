@@ -1,0 +1,15 @@
+node_modules/
+dist
+test-results.xml
+.env
+.env-test
+redis-data/
+db/
+lib
+docs
+.idea
+logs/
+storage/
+!modules/instagram-hubspot-sync/infrastructure/storage/
+!modules/instagram-hubspot-sync/infrastructure/storage/instagram-webhook-sample.store.ts
+modules/manager-activity-journal/reports/

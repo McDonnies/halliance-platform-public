@@ -1,0 +1,13 @@
+{
+  "uid": "deal_sms_sidebar_card",
+  "type": "card",
+  "config": {
+    "name": "Deal SMS",
+    "description": "Send an SMS to a contact associated with the current deal.",
+    "location": "crm.record.sidebar",
+    "entrypoint": "/app/cards/DealSmsCard.tsx",
+    "objectTypes": [
+      "DEALS"
+    ]
+  }
+}

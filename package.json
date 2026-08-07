@@ -1,0 +1,29 @@
+{
+  "name": "halliance-platform",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build:logger": "npm run build --workspace @halliance/logger",
+    "build:api-clients": "npm run build --workspace @halliance/api-clients",
+    "build:prisma-db": "npm run build:full --workspace @halliance/prisma-db",
+    "build:gateway": "npm run build --workspace @halliance/gateway",
+    "build": "npm run build:logger && npm run build:api-clients && npm run build:prisma-db && npm run build:gateway",
+    "dev": "npm run build:logger && npm run build:api-clients && npm run dev --workspace @halliance/gateway",
+    "start": "npm run build && npm run start --workspace @halliance/gateway",
+    "typecheck": "npm run build",
+    "test": "tsx --test \"apps/gateway/tests/*.test.ts\"",
+    "db:generate": "npm run generate --workspace @halliance/prisma-db",
+    "db:migrate:dev": "npm run migrate:dev --workspace @halliance/prisma-db",
+    "db:migrate:deploy": "npm run migrate:deploy --workspace @halliance/prisma-db",
+    "db:migrate:baseline:init": "npm run migrate:baseline:init --workspace @halliance/prisma-db"
+  },
+  "devDependencies": {
+    "@types/node": "^24.6.0",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.3"
+  }
+}

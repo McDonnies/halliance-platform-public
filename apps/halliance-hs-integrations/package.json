@@ -1,0 +1,51 @@
+{
+  "name": "halliance-hs-integrations",
+  "version": "1.0.0",
+  "description": "",
+  "main": "dist/src/server.js",
+  "scripts": {
+    "build:deps": "npm --prefix ../../packages/api-clients run build && npm --prefix ../../packages/logger run build",
+    "predev": "npm run build:deps",
+    "prebuild": "npm run build:deps",
+    "prestart": "npm run build:deps",
+    "dev": "npx tsx --tsconfig tsconfig.dev.json src/server.ts",
+    "dev-npx": "npx tsx src/server.ts",
+    "build": "tsc -p tsconfig.prod.json && tsc-alias -p tsconfig.prod.json",
+    "start": "node dist/src/server.js",
+    "sync-hubspot-aircall-owner:dev": "ts-node -r tsconfig-paths/register --project tsconfig.dev.json src/cli/sync-hubspot-aircall-owner.ts",
+    "sync-hubspot-aircall-owner": "node dist/src/cli/sync-hubspot-aircall-owner.js",
+    "reconcile-deal-tags:dev": "ts-node -r tsconfig-paths/register --project tsconfig.dev.json src/cli/reconcile-deal-tags.ts",
+    "reconcile-deal-tags": "node dist/src/cli/reconcile-deal-tags.js",
+    "snapshot:daily:dev": "ts-node -r tsconfig-paths/register --project tsconfig.dev.json src/cli/daily-deal-snapshot.ts",
+    "snapshot:daily": "node dist/src/cli/daily-deal-snapshot.js",
+    "snapshot:dry-run:dev": "ts-node -r tsconfig-paths/register --project tsconfig.dev.json src/cli/daily-deal-snapshot.ts --dry-run",
+    "snapshot:dry-run": "node dist/src/cli/daily-deal-snapshot.js --dry-run",
+    "manage-ebay-notifications:dev": "ts-node -r tsconfig-paths/register --project tsconfig.dev.json src/cli/manage-ebay-notifications.ts",
+    "manage-ebay-notifications": "node dist/src/cli/manage-ebay-notifications.js",
+    "hubspot-channels:dev": "npx tsx src/cli/hubspot-channels-cli.ts",
+    "hubspot-channels": "node dist/src/cli/hubspot-channels-cli.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@halliance/api-clients": "file:../../packages/api-clients",
+    "@halliance/logger": "file:../../packages/logger",
+    "axios": "^1.13.6",
+    "bullmq": "^5.71.1",
+    "dotenv": "^17.2.3",
+    "event-notification-nodejs-sdk": "^1.0.3",
+    "fastify": "^5.8.4",
+    "ioredis": "^5.10.1",
+    "node-cron": "^4.2.1",
+    "pino": "^10.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.0",
+    "pino-pretty": "^13.1.2",
+    "tsc-alias": "^1.8.16",
+    "ts-node-dev": "^2.0.0",
+    "tsconfig-paths": "^4.2.0",
+    "typescript": "^6.0.2"
+  }
+}

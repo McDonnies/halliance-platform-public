@@ -1,0 +1,5 @@
+-- Inbound call routing storage now lives in the dedicated
+-- `aircall_call_routing` database, not in `ai_sales_helper`.
+--
+-- Keep this migration as a no-op so future sales-helper deploys
+-- do not create `inbound_calls_per_manager` in the wrong database.

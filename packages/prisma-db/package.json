@@ -1,0 +1,28 @@
+{
+  "name": "@halliance/prisma-db",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "schemas"
+  ],
+  "scripts": {
+    "generate": "node scripts/run-prisma.mjs generate --schema schemas/hs-openai-sales-helper/schema.prisma",
+    "build": "tsc -p tsconfig.json",
+    "build:full": "npm run generate && npm run build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "migrate:dev": "node scripts/run-prisma.mjs migrate dev --schema schemas/hs-openai-sales-helper/schema.prisma",
+    "migrate:deploy": "node scripts/run-prisma.mjs migrate deploy --schema schemas/hs-openai-sales-helper/schema.prisma",
+    "migrate:baseline:init": "node scripts/baseline-init.mjs",
+    "postinstall": "npm run generate"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.8.2"
+  },
+  "devDependencies": {
+    "prisma": "^6.8.2"
+  }
+}

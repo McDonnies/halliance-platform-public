@@ -1,0 +1,83 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Log {
+  id              BigInt   @id @default(autoincrement())
+  dealId          String?  @map("deal_id")
+  summary         Json?
+  requestContext  String   @default("deal") @map("request_context")
+  errors          String[] @default([])
+  promptCharCount Int      @default(0) @map("prompt_char_count")
+  tokenCount      Int      @default(0) @map("token_count")
+  requestCostUsd  Decimal  @default(0) @db.Decimal(12, 8) @map("request_cost_usd")
+  createdAt       DateTime @default(now()) @db.Timestamptz(6) @map("created_at")
+  interactionCollectionStatus InteractionCollectionStatus?
+
+  @@map("logs")
+}
+
+model DealSummary {
+  id                     BigInt    @id @default(autoincrement())
+  dealId                 String    @unique @map("deal_id")
+  summary                Json?
+  createdAt              DateTime  @default(now()) @db.Timestamptz(6) @map("created_at")
+  updatedAt              DateTime  @default(now()) @db.Timestamptz(6) @map("updated_at")
+  needsUpdate            Boolean   @default(true) @map("needs_update")
+  lastSummaryGeneratedAt DateTime  @default(now()) @db.Timestamptz(6) @map("last_summary_generated_at")
+  lastAutoRequestedAt    DateTime? @db.Timestamptz(6) @map("last_auto_requested_at")
+
+  @@map("deal_summaries")
+}
+
+model InteractionSummary {
+  id         BigInt   @id @default(autoincrement())
+  dealId     String?  @map("deal_id")
+  sourceType String   @map("source_type")
+  sourceId   String   @map("source_id")
+  summary    String
+  createdAt  DateTime @default(now()) @db.Timestamptz(6) @map("created_at")
+  updatedAt  DateTime @default(now()) @db.Timestamptz(6) @map("updated_at")
+
+  @@map("interaction_summaries")
+}
+
+model InteractionCollectionStatus {
+  id            BigInt   @id @default(autoincrement())
+  logId         BigInt   @unique @map("log_id")
+  log           Log      @relation(fields: [logId], references: [id], onDelete: Cascade)
+  call          Boolean
+  communication Boolean
+  email         Boolean
+  note          Boolean
+  task          Boolean
+  conversation  Boolean
+  errors        Json?
+  createdAt     DateTime @default(now()) @db.Timestamptz(6) @map("created_at")
+  updatedAt     DateTime @default(now()) @db.Timestamptz(6) @map("updated_at")
+
+  @@map("interaction_collection_status")
+}
+
+model InboundCallsPerManager {
+  id            BigInt   @id @default(autoincrement())
+  callId        String   @unique @map("call_id")
+  callUuid      String?  @map("call_uuid")
+  managerId     String   @map("manager_id")
+  managerEmail  String?  @map("manager_email")
+  managerName   String?  @map("manager_name")
+  answeredAt    DateTime @db.Timestamptz(6) @map("answered_at")
+  answeredDay   DateTime @db.Date @map("answered_day")
+  isOutsideBusinessHours Boolean @default(false) @map("is_outside_business_hours")
+  createdAt     DateTime @default(now()) @db.Timestamptz(6) @map("created_at")
+  updatedAt     DateTime @default(now()) @db.Timestamptz(6) @map("updated_at")
+
+  @@index([managerId, answeredDay], map: "inbound_calls_per_manager_manager_id_answered_day_idx")
+  @@index([answeredDay, managerId], map: "inbound_calls_per_manager_answered_day_manager_id_idx")
+  @@map("inbound_calls_per_manager")
+}

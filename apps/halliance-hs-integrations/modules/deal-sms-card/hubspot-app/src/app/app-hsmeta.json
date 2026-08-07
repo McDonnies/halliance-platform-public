@@ -1,0 +1,25 @@
+{
+  "uid": "halliance_deal_sms_app",
+  "type": "app",
+  "config": {
+    "name": "Halliance Deal SMS Card",
+    "description": "Send an SMS for the current deal through Aircall.",
+    "distribution": "private",
+    "auth": {
+      "type": "static",
+      "requiredScopes": [
+        "crm.objects.deals.read",
+        "crm.objects.contacts.read"
+      ],
+      "optionalScopes": [],
+      "conditionallyRequiredScopes": []
+    },
+    "permittedUrls": {
+      "fetch": [
+        "${BACKEND_BASE_URL}"
+      ],
+      "iframe": [],
+      "img": []
+    }
+  }
+}
